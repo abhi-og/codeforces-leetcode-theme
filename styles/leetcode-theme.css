@@ -1,0 +1,1868 @@
+/* ==========================================================================
+   Codeforces LeetCode Theme
+   Complete LeetCode Dark Theme & Dynamic Split Workspace
+   ========================================================================== */
+
+:root {
+  /* LeetCode Dark Palette */
+  --lc-bg-body: #1a1a1a;
+  --lc-bg-card: #282828;
+  --lc-bg-card-alt: #1e1e1e;
+  --lc-bg-elevated: #373737;
+  --lc-bg-input: #1f1f1f;
+  --lc-bg-hover: rgba(255, 255, 255, 0.06);
+  --lc-bg-active: rgba(255, 255, 255, 0.1);
+
+  /* LeetCode Accent & Status Colors */
+  --lc-accent: #ffa116; /* LeetCode Orange */
+  --lc-accent-hover: #ffb84d;
+  --lc-accent-bg: rgba(255, 161, 22, 0.12);
+
+  --lc-easy: #00b8a3;    /* Emerald Green */
+  --lc-easy-bg: rgba(0, 184, 163, 0.15);
+  --lc-medium: #ffc01e;  /* Amber */
+  --lc-medium-bg: rgba(255, 192, 30, 0.15);
+  --lc-hard: #ff375f;    /* Red */
+  --lc-hard-bg: rgba(255, 55, 95, 0.15);
+
+  /* Typography */
+  --lc-text-primary: #eff1f6;
+  --lc-text-secondary: #9ca3af;
+  --lc-text-muted: #6b7280;
+  --lc-link: #60a5fa;
+
+  /* Borders & Shadows */
+  --lc-border: #383838;
+  --lc-border-subtle: #2d2d2d;
+  --lc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --lc-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  /* Radii */
+  --lc-radius-sm: 6px;
+  --lc-radius-md: 8px;
+  --lc-radius-lg: 12px;
+  --lc-radius-pill: 9999px;
+
+  /* Fonts */
+  --lc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lc-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ==========================================================================
+   Global Base & Typography Resets
+   ========================================================================== */
+
+html, body {
+  background-color: var(--lc-bg-body) !important;
+  color: var(--lc-text-primary) !important;
+  font-family: var(--lc-font-sans) !important;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#body {
+  background-color: var(--lc-bg-body) !important;
+  max-width: 1280px;
+  margin: 0 auto !important;
+  padding: 0 16px 40px 16px !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--lc-bg-body);
+}
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: var(--lc-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+/* Universal Link Styling */
+a, a:link, a:visited {
+  color: var(--lc-link) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--lc-accent) !important;
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   Header & Logo (Dark Mode Fix & Right-Aligned User Profile)
+   ========================================================================== */
+
+#header {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid var(--lc-border-subtle) !important;
+  padding: 12px 20px !important;
+  margin: 0 -16px 18px -16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  position: relative !important;
+}
+
+/* Hide empty clearing elements that push user profile into the center */
+#header > div[style*="clear"],
+#header > div[style*="clear:both"],
+#header > div[style*="clear: both"],
+#header > br {
+  display: none !important;
+}
+
+#header > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Removes the harsh white rectangular box from the Codeforces logo */
+#header a img,
+#header img[src*="codeforces"] {
+  filter: invert(1) hue-rotate(180deg) brightness(1.2) contrast(1.1);
+  mix-blend-mode: screen;
+  max-height: 42px;
+  background: transparent !important;
+}
+
+/* Push name, logout button, and flags to the FAR RIGHT */
+#header .lang-chooser,
+#header .personal-sidebar,
+#header > div:not(:first-child) {
+  margin-left: auto !important;
+  text-align: right !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+}
+
+.personal-sidebar {
+  color: #eff1f6 !important;
+  font-size: 13px !important;
+  background: transparent !important;
+  text-align: right !important;
+}
+
+.personal-sidebar a {
+  color: var(--lc-accent) !important;
+  font-weight: 500 !important;
+}
+
+.lang-chooser {
+  background: transparent !important;
+  text-align: right !important;
+  opacity: 0.95;
+}
+
+.lang-chooser a {
+  color: #eff1f6 !important;
+}
+
+.lang-chooser a:hover {
+  color: var(--lc-accent) !important;
+}
+
+/* ==========================================================================
+   Main Navigation Menu & Search Bar (LeetCode Design)
+   ========================================================================== */
+
+.menu-box {
+  background: #262626 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--lc-radius-md) !important;
+  padding: 4px 12px !important;
+  margin: 0 0 18px 0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 44px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.menu-list-container {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+.main-menu-list {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  list-style: none !important;
+}
+
+.main-menu-list > li {
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.main-menu-list > li > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 6px 12px !important;
+  color: #eff1f6 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+  border-radius: var(--lc-radius-sm) !important;
+  border: 1px solid transparent !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.main-menu-list > li > a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.main-menu-list > li.current > a,
+.main-menu-list > li.selectedTab > a {
+  background: rgba(255, 161, 22, 0.15) !important;
+  color: #ffa116 !important;
+  border-color: rgba(255, 161, 22, 0.35) !important;
+  font-weight: 600 !important;
+}
+
+/* Search Box inside Menu - Anchored firmly to the far right */
+.search, .search form {
+  background: transparent !important;
+  border: none !important;
+  margin-left: auto !important;
+  float: right !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+.search table,
+.search td {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.search input[type="text"],
+.search input,
+input.search,
+#search-box,
+input[name="query"],
+.menu-box .search input {
+  background-color: #1a1a1a !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='%239ca3af' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 10px center !important;
+  background-size: 13px 13px !important;
+  color: #eff1f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  padding: 5px 12px 5px 32px !important;
+  font-size: 12px !important;
+  outline: none !important;
+  width: 140px !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+
+.search input[type="text"]:focus,
+.search input:focus,
+input.search:focus,
+#search-box:focus,
+input[name="query"]:focus,
+.menu-box .search input:focus {
+  background-color: #222222 !important;
+  background-repeat: no-repeat !important;
+  background-position: 10px center !important;
+  background-size: 13px 13px !important;
+  border-color: #ffa116 !important;
+  width: 175px !important;
+  box-shadow: 0 0 0 2px rgba(255, 161, 22, 0.25) !important;
+}
+
+.search input::placeholder,
+input.search::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Page Content & Sidebar Column Layout (Natural Block Flow) */
+#pageContent {
+  position: relative !important;
+  display: block !important;
+  zoom: 1;
+}
+
+#sidebar {
+  float: right !important;
+  width: 280px !important;
+  background: transparent !important;
+  margin: 0 0 20px 20px !important;
+}
+
+.content-with-sidebar {
+  margin-right: 305px !important;
+  min-height: 300px;
+}
+
+/* Ensure nothing accidentally clears the sidebar float */
+.content-with-sidebar > *,
+.topic {
+  clear: none !important;
+}
+
+/* Secondary Sub-menu Single-Line Container (Fixes "upper niche" buttons) */
+#lc-submenus-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin: 14px 0 18px 0 !important;
+  clear: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 40px !important;
+  overflow: visible !important;
+}
+
+#lc-submenus-row .second-level-menu {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  clear: none !important;
+  float: none !important;
+  background: transparent !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#lc-submenus-row .second-level-menu-list {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#lc-submenus-row .lc-submenus-sep {
+  color: #6b7280 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  user-select: none !important;
+  margin: 0 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* Secondary Sub-menu (Gym, API, Contests, Problemset, Rating, etc.) */
+.second-level-menu {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  margin: 14px 0 18px 0 !important;
+  padding: 0 !important;
+  clear: none !important;
+  display: inline-flex !important;
+  vertical-align: middle !important;
+  float: none !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 38px !important;
+  overflow: visible !important;
+}
+
+.second-level-menu + .second-level-menu {
+  margin-left: 6px !important;
+}
+
+.second-level-menu-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  clear: none !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 38px !important;
+  overflow: visible !important;
+}
+
+/* HIDE all LavaLamp sliding background elements (removes the beige/grey boxes completely) */
+.second-level-menu-list li.back,
+.second-level-menu-list li.backLava,
+.second-level-menu-list li.backEqual,
+.second-level-menu-list .back,
+.second-level-menu-list .backLava,
+.second-level-menu-list .backEqual,
+.second-level-menu-list li.back *,
+.second-level-menu-list .left,
+.second-level-menu-list .corner {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+.second-level-menu-list li,
+.second-level-menu-list li.current,
+.second-level-menu-list li.backactive,
+.second-level-menu-list li.selectedLava {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.second-level-menu-list li a {
+  background: #262626 !important;
+  color: #eff1f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--lc-radius-pill) !important;
+  padding: 6px 15px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  line-height: 1.4 !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.second-level-menu-list li a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.second-level-menu-list li.current a,
+.second-level-menu-list li.backactive a,
+.second-level-menu-list li.selectedLava a {
+  background: rgba(255, 161, 22, 0.15) !important;
+  color: #ffa116 !important;
+  border-color: rgba(255, 161, 22, 0.4) !important;
+  font-weight: 600 !important;
+}
+
+/* Vertical separator between sub-menus (MAIN ACMSGURU | PROBLEMS ...) */
+.second-level-menu-separator,
+.lc-submenu-divider {
+  color: #6b7280 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  margin: 12px 6px 16px 6px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  user-select: none !important;
+  vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   Codeforces Sidebar & Roundboxes (All Widgets, Standings, User Profile)
+   ========================================================================== */
+
+#sidebar {
+  background: transparent !important;
+}
+
+.roundbox,
+.sidebox {
+  background: var(--lc-bg-card) !important;
+  background-color: var(--lc-bg-card) !important;
+  border: 1px solid var(--lc-border) !important;
+  border-radius: var(--lc-radius-md) !important;
+  box-shadow: var(--lc-shadow-sm) !important;
+  margin-bottom: 18px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: var(--lc-text-primary) !important;
+}
+
+/* Headers of sideboxes ("Pay attention", "Abhay_soni", "Top rated") */
+.roundbox .caption,
+.roundbox .titled,
+.sidebox .caption,
+.sidebox .titled {
+  background: #242424 !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid var(--lc-border) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.roundbox .caption a,
+.roundbox .titled a,
+.sidebox .caption a,
+.sidebox .titled a {
+  color: #ffffff !important;
+}
+
+/* Content inside roundboxes */
+.roundbox .content,
+.sidebox .content,
+.roundbox > div:not(.caption):not(.titled):not(.bottom-links) {
+  background: var(--lc-bg-card) !important;
+  color: var(--lc-text-primary) !important;
+  padding: 10px 14px !important;
+}
+
+.roundbox .bottom-links {
+  background: #242424 !important;
+  border-top: 1px solid var(--lc-border-subtle) !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+}
+
+/* Remove legacy 2011 fake corner gifs/divs */
+.roundbox-lt, .roundbox-rt, .roundbox-lb, .roundbox-rb,
+.roundbox-top, .roundbox-bottom {
+  display: none !important;
+}
+
+/* Tables inside Roundboxes (e.g. Top Rated users table) */
+.roundbox table,
+.roundbox table td,
+.roundbox table th,
+.rtable,
+.rtable td,
+.rtable th {
+  background: var(--lc-bg-card) !important;
+  color: var(--lc-text-primary) !important;
+  border-color: var(--lc-border-subtle) !important;
+  font-size: 13px !important;
+}
+
+.roundbox table tr:hover td,
+.rtable tr:hover td {
+  background: var(--lc-bg-hover) !important;
+}
+
+.roundbox table th,
+.rtable th {
+  background: #202020 !important;
+  color: var(--lc-text-secondary) !important;
+  font-size: 11.5px !important;
+  text-transform: uppercase !important;
+  padding: 8px 10px !important;
+}
+
+/* User Box / User Profile Avatar */
+.userbox {
+  background: var(--lc-bg-card) !important;
+  color: var(--lc-text-primary) !important;
+}
+
+.userbox img {
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid var(--lc-border);
+}
+
+/* ==========================================================================
+   Content Area & Typography (Fixes dark-on-dark unreadable text)
+   ========================================================================== */
+
+.content-with-sidebar,
+.content,
+.topic,
+.ttypography {
+  color: var(--lc-text-primary) !important;
+  font-size: 14px !important;
+  line-height: 1.68 !important;
+}
+
+.ttypography p,
+.ttypography div,
+.ttypography span,
+.ttypography li {
+  color: var(--lc-text-primary) !important;
+}
+
+.ttypography h1, .ttypography h2, .ttypography h3, .ttypography h4 {
+  color: #ffffff !important;
+  margin-top: 18px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Post Titles */
+.topic .title,
+.topic .title a {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.topic .title a:hover {
+  color: var(--lc-accent) !important;
+}
+
+/* Post Meta Info (Author, date, etc.) */
+.topic .info,
+.topic .info a,
+.notice,
+.meta {
+  color: var(--lc-text-muted) !important;
+  font-size: 12px !important;
+}
+
+/* Blog Post Images (e.g. Huawei ICPC Banner) */
+.ttypography img,
+.topic img {
+  border-radius: var(--lc-radius-md) !important;
+  max-width: 100% !important;
+  box-shadow: var(--lc-shadow-md) !important;
+  margin: 12px 0 !important;
+}
+
+/* ==========================================================================
+   Catalog & Tree View Fixes (High Visibility & Readability)
+   ========================================================================== */
+
+/* Catalog page headings, tree nodes, folders, text */
+.catalog,
+.catalog-tree,
+.catalog-tree div,
+.catalog-tree li,
+.catalog-tree p,
+.catalog-tree span {
+  color: #eff1f6 !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* Links in Catalog, folders, files, tree nodes */
+.catalog a,
+.catalog-tree a,
+.tree a,
+.folder a,
+.file a,
+.history a {
+  color: #60a5fa !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.catalog a:hover,
+.catalog-tree a:hover,
+.tree a:hover,
+.folder a:hover,
+.file a:hover,
+.history a:hover {
+  color: #ffa116 !important;
+  text-decoration: underline !important;
+}
+
+/* Descriptions & meta text (e.g. "Collection of problems with solutions...") */
+.catalog-tree .description,
+.catalog .description,
+.catalog-tree .meta,
+.catalog-tree .author,
+.catalog-tree .date,
+.notice,
+.meta,
+.info {
+  color: #9ca3af !important;
+  font-size: 12.5px !important;
+}
+
+/* Fix stark white search input box in Catalog */
+.catalog input[type="text"],
+.catalog input[type="search"],
+.catalog input,
+input.search {
+  background: #1e1e1e !important;
+  color: #eff1f6 !important;
+  border: 1px solid #383838 !important;
+  border-radius: var(--lc-radius-sm) !important;
+  padding: 5px 10px !important;
+  outline: none !important;
+}
+
+.catalog input[type="text"]:focus,
+input.search:focus {
+  border-color: #ffa116 !important;
+  box-shadow: 0 0 0 2px rgba(255, 161, 22, 0.2) !important;
+}
+
+/* History Box text in Sidebar */
+.history,
+.history div,
+.history p,
+.history li,
+.history span {
+  color: #d1d5db !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* ==========================================================================
+   Tables & Datagrids (Problemset, Contests, Submissions)
+   ========================================================================== */
+
+/* Datatable wrapper div (Clean block flow) */
+.datatable {
+  background: var(--lc-bg-card) !important;
+  border: 1px solid var(--lc-border) !important;
+  border-radius: var(--lc-radius-md) !important;
+  box-shadow: var(--lc-shadow-sm) !important;
+  margin: 16px 0 20px 0 !important;
+  clear: none !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.datatable .lt, .datatable .rt, .datatable .lb, .datatable .rb {
+  display: none !important;
+}
+
+/* Datatable Header Caption and Top-Links (Fixes overlapping of title & tabs) */
+.datatable .caption.titled {
+  background: #242424 !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid var(--lc-border) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  min-height: 40px !important;
+  position: relative !important;
+}
+
+.datatable .caption.titled .top-links {
+  position: static !important;
+  float: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-left: auto !important;
+}
+
+.datatable .caption.titled .top-links a {
+  background: #2c2c2c !important;
+  color: #eff1f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--lc-radius-sm) !important;
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.datatable .caption.titled .top-links a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.datatable .caption.titled .top-links a.active,
+.datatable .caption.titled .top-links a.current {
+  background: rgba(255, 161, 22, 0.15) !important;
+  color: #ffa116 !important;
+  border-color: rgba(255, 161, 22, 0.4) !important;
+}
+
+/* Remove Codeforces white background wrapper between caption and table */
+.datatable > div[style*="background-color: white"],
+.datatable > div[style*="background-color:white"],
+.datatable > div[style*="background: white"],
+.datatable > div[style*="background:white"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+}
+
+table.problems,
+table.status-frame-datatable,
+table.standings,
+.datatable table {
+  background: var(--lc-bg-card) !important;
+  border: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+table.problems th,
+table.status-frame-datatable th,
+table.standings th,
+.datatable th {
+  background: #202020 !important;
+  color: var(--lc-text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--lc-border) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  text-align: left !important;
+}
+
+table.problems td,
+table.status-frame-datatable td,
+table.standings td,
+.datatable td {
+  background: var(--lc-bg-card) !important;
+  color: var(--lc-text-primary) !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--lc-border-subtle) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  font-size: 13.5px !important;
+  transition: background 0.12s ease !important;
+}
+
+table.problems tr:hover td,
+table.status-frame-datatable tr:hover td,
+table.standings tr:hover td,
+.datatable tr:hover td {
+  background: var(--lc-bg-hover) !important;
+}
+
+table.problems tr.dark td,
+.datatable tr.dark td {
+  background: #252525 !important;
+}
+
+table td a,
+.datatable td a,
+.contestList td a,
+table.problems td a,
+table.status-frame-datatable td a,
+table.standings td a {
+  color: #eff1f6 !important;
+  font-weight: 500 !important;
+}
+
+table td a:hover,
+.datatable td a:hover,
+.contestList td a:hover,
+table.problems td a:hover {
+  color: var(--lc-accent) !important;
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   Problem Tags & Rating Badges
+   ========================================================================== */
+
+.tag-box {
+  display: inline-block !important;
+  background: var(--lc-bg-elevated) !important;
+  color: var(--lc-text-secondary) !important;
+  border: 1px solid var(--lc-border-subtle) !important;
+  border-radius: var(--lc-radius-pill) !important;
+  padding: 3px 10px !important;
+  margin: 3px 4px 3px 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.tag-box:hover {
+  background: var(--lc-bg-hover) !important;
+  color: var(--lc-accent) !important;
+  border-color: var(--lc-accent) !important;
+}
+
+/* User Rating Colors (High Contrast on Dark) */
+.rated-user, a.rated-user { font-weight: 600 !important; }
+.user-legendary, a.user-legendary, span.user-legendary { color: #ff526c !important; font-weight: 700 !important; }
+.user-legendary::first-letter, a.user-legendary::first-letter { color: #ffffff !important; }
+.user-red, a.user-red, span.user-red { color: #ff526c !important; font-weight: 600 !important; }
+.user-orange, a.user-orange, span.user-orange { color: #ff9f43 !important; font-weight: 600 !important; }
+.user-violet, a.user-violet, span.user-violet { color: #c084fc !important; font-weight: 600 !important; }
+.user-blue, a.user-blue, span.user-blue { color: #60a5fa !important; font-weight: 600 !important; }
+.user-cyan, a.user-cyan, span.user-cyan { color: #22d3ee !important; font-weight: 600 !important; }
+.user-green, a.user-green, span.user-green { color: #4ade80 !important; font-weight: 600 !important; }
+.user-gray, a.user-gray, span.user-gray { color: #9ca3af !important; font-weight: 600 !important; }
+.user-black, a.user-black, span.user-black { color: #e5e7eb !important; font-weight: 600 !important; }
+.user-admin, a.user-admin, span.user-admin { color: #ffffff !important; font-weight: 700 !important; }
+
+/* Status verdicts */
+.verdict-accepted { color: var(--lc-easy) !important; font-weight: 600 !important; }
+.verdict-rejected { color: var(--lc-hard) !important; font-weight: 600 !important; }
+.verdict-waiting { color: var(--lc-medium) !important; font-weight: 600 !important; }
+
+/* Code tags, monospace pills & search examples (Fixes solid white blocks) */
+tt, code, kbd, samp, .tex-font, .inline-code {
+  background: #2a2a2a !important;
+  background-color: #2a2a2a !important;
+  color: #ffa116 !important;
+  border: 1px solid #3e3e3e !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 12.5px !important;
+  display: inline-block !important;
+}
+
+/* ==========================================================================
+   Inputs, Textareas, Buttons & Search Forms
+   ========================================================================== */
+
+input[type="text"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  background: var(--lc-bg-input) !important;
+  color: var(--lc-text-primary) !important;
+  border: 1px solid var(--lc-border) !important;
+  border-radius: var(--lc-radius-sm) !important;
+  padding: 7px 12px !important;
+  font-family: var(--lc-font-sans) !important;
+  font-size: 13.5px !important;
+  outline: none !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--lc-accent) !important;
+  box-shadow: 0 0 0 2px var(--lc-accent-bg) !important;
+}
+
+/* Sidebar difficulty inputs */
+#sidebar input[type="text"],
+.sidebox input[type="text"],
+.roundbox input[type="text"],
+input[name="minDifficulty"],
+input[name="maxDifficulty"] {
+  background: #1e1e1e !important;
+  color: #eff1f6 !important;
+  border: 1px solid #383838 !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  width: 50px !important;
+}
+
+/* Main Page Search Forms (e.g. /search) */
+form.search,
+.content-with-sidebar form.search,
+.search-form {
+  display: flex !important;
+  align-items: center !important;
+  margin: 16px 0 20px 0 !important;
+}
+
+form.search input[type="text"],
+.content-with-sidebar form.search input[type="text"],
+.search-form input[type="text"],
+input.search[type="text"] {
+  background-color: #1e1e1e !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 12px center !important;
+  background-size: 16px 16px !important;
+  color: #eff1f6 !important;
+  border: 1px solid #383838 !important;
+  border-right: none !important;
+  border-radius: 6px 0 0 6px !important;
+  padding: 8px 14px 8px 38px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  flex: 1 !important;
+  max-width: 600px !important;
+}
+
+form.search input[type="text"]:focus,
+.content-with-sidebar form.search input[type="text"]:focus,
+input.search[type="text"]:focus {
+  background-color: #222222 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23ffa116' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  border-color: #ffa116 !important;
+  box-shadow: 0 0 0 2px rgba(255, 161, 22, 0.2) !important;
+}
+
+form.search input[type="submit"],
+.content-with-sidebar form.search input[type="submit"],
+.search-form input[type="submit"],
+input.search[type="submit"] {
+  background: #ffa116 !important;
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+  border: 1px solid #ffa116 !important;
+  border-radius: 0 6px 6px 0 !important;
+  padding: 8px 20px !important;
+  font-size: 13.5px !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+form.search input[type="submit"]:hover,
+.content-with-sidebar form.search input[type="submit"]:hover,
+input.search[type="submit"]:hover {
+  background: #ffb84d !important;
+}
+
+/* Search Results List */
+.search-result,
+.search-results,
+.search-result-item,
+div[class*="search-result"] {
+  margin-bottom: 24px !important;
+  padding: 16px 0 !important;
+  border-bottom: 1px solid var(--lc-border-subtle) !important;
+}
+
+.search-result .title,
+.search-result .title a,
+.search-result h3,
+.search-result h3 a,
+a[href*="/blog/entry/"],
+a[href*="/problemset/problem/"] {
+  color: #60a5fa !important;
+  text-decoration: none !important;
+}
+
+.search-result .title a:hover,
+.search-result h3 a:hover,
+a[href*="/blog/entry/"]:hover,
+a[href*="/problemset/problem/"]:hover {
+  color: #ffa116 !important;
+  text-decoration: underline !important;
+}
+
+.search-result .info,
+.search-result .info a,
+.search-result .meta {
+  color: #9ca3af !important;
+  font-size: 12px !important;
+}
+
+.search-result .content,
+.search-result p,
+.search-result blockquote {
+  color: #d1d5db !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  background: #202020 !important;
+  border: 1px solid #333333 !important;
+  border-left: 3px solid #ffa116 !important;
+  border-radius: 0 6px 6px 0 !important;
+  padding: 12px 16px !important;
+  margin: 10px 0 !important;
+}
+
+/* Radio buttons & checkboxes */
+input[type="radio"], input[type="checkbox"] {
+  accent-color: #ffa116 !important;
+  cursor: pointer;
+}
+
+input[type="submit"],
+button,
+.button,
+.submit {
+  background: var(--lc-accent) !important;
+  color: #1a1a1a !important;
+  border: none !important;
+  border-radius: var(--lc-radius-sm) !important;
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+input[type="submit"]:hover,
+button:hover,
+.button:hover,
+.submit:hover {
+  background: var(--lc-accent-hover) !important;
+}
+
+/* MathJax Formulas */
+.MathJax, .MathJax_Display, .MathJax span, .MathJax svg {
+  color: var(--lc-text-primary) !important;
+  fill: var(--lc-text-primary) !important;
+  background-color: transparent !important;
+}
+
+/* Footer */
+#footer {
+  border-top: 1px solid var(--lc-border-subtle) !important;
+  color: var(--lc-text-muted) !important;
+  padding: 24px 0 !important;
+  margin-top: 40px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+}
+
+#footer a {
+  color: var(--lc-text-secondary) !important;
+}
+
+/* ==========================================================================
+   LeetCode Split-Screen Workspace (Problem View)
+   ========================================================================== */
+
+body.lc-workspace-mode {
+  overflow: hidden !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #1a1a1a !important;
+}
+
+body.lc-workspace-mode > *:not(#lc-app-root):not(.lc-toast) {
+  display: none !important;
+}
+
+#lc-app-root {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  color: #eff1f6;
+}
+
+/* Workspace Top Navigation Bar */
+.lc-topbar {
+  height: 48px;
+  min-height: 48px;
+  background: #1a1a1a;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 1000;
+  user-select: none;
+}
+
+.lc-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lc-brand-logo {
+  display: flex;
+  align-items: center;
+  color: var(--lc-accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  gap: 6px;
+}
+
+.lc-problem-list-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: #eff1f6;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: var(--lc-radius-sm);
+  transition: background 0.15s ease;
+}
+
+.lc-problem-list-btn:hover {
+  background: var(--lc-bg-hover);
+}
+
+.lc-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#lc-reset-code,
+.lc-icon-btn,
+button.lc-icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #eff1f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: var(--lc-radius-sm) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+#lc-reset-code:hover,
+.lc-icon-btn:hover,
+button.lc-icon-btn:hover {
+  background: rgba(255, 161, 22, 0.18) !important;
+  border-color: rgba(255, 161, 22, 0.45) !important;
+  color: #ffa116 !important;
+}
+
+#lc-reset-code svg,
+.lc-icon-btn svg {
+  stroke: currentColor !important;
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+/* Center Action Buttons (Run & Submit) */
+.lc-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-btn-run {
+  background: #333333;
+  color: #eff1f6;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm);
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lc-btn-run:hover {
+  background: #404040;
+}
+
+.lc-btn-submit {
+  background: #2cbb5d;
+  color: #ffffff;
+  border: none;
+  border-radius: var(--lc-radius-sm);
+  padding: 5px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 4px rgba(44, 187, 93, 0.3);
+}
+
+.lc-btn-submit:hover {
+  background: #32d168;
+}
+
+/* Topbar Right Section (Timer & Toggle) */
+.lc-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lc-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--lc-font-mono);
+  font-size: 13px;
+  color: var(--lc-text-secondary);
+  background: #242424;
+  padding: 4px 10px;
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid var(--lc-border-subtle);
+}
+
+.lc-view-toggle-btn {
+  background: #282828;
+  color: var(--lc-accent);
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lc-view-toggle-btn:hover {
+  background: var(--lc-accent-bg);
+}
+
+/* Workspace Grid */
+.lc-workspace-grid {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 12px 12px;
+  height: calc(100vh - 48px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Left Panel: Problem Statement Card */
+.lc-left-panel {
+  flex: 1 1 50%;
+  min-width: 420px;
+  background: #282828;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-panel-tabs {
+  height: 38px;
+  min-height: 38px;
+  background: #242424;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 4px;
+  user-select: none;
+}
+
+.lc-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--lc-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--lc-radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.lc-tab-btn:hover {
+  color: #eff1f6;
+  background: var(--lc-bg-hover);
+}
+
+.lc-tab-btn.active {
+  color: #eff1f6;
+  background: #282828;
+  font-weight: 600;
+}
+
+.lc-tab-btn.active svg {
+  color: #3b82f6;
+}
+
+.lc-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 32px 24px;
+  color: var(--lc-text-primary);
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.lc-problem-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.2px;
+}
+
+.lc-badges-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.lc-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--lc-radius-pill);
+  background: #373737;
+  color: #eff1f6;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.lc-badge-pill:hover {
+  background: #424242;
+}
+
+.lc-badge-pill.easy {
+  color: var(--lc-easy);
+  background: var(--lc-easy-bg);
+}
+
+.lc-badge-pill.medium {
+  color: var(--lc-medium);
+  background: var(--lc-medium-bg);
+}
+
+.lc-badge-pill.hard {
+  color: var(--lc-hard);
+  background: var(--lc-hard-bg);
+}
+
+.lc-topics-drawer, .lc-hint-drawer {
+  background: #1e1e1e;
+  border: 1px solid var(--lc-border-subtle);
+  border-radius: var(--lc-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lc-topic-tag {
+  background: #2a2a2a;
+  color: var(--lc-text-secondary);
+  padding: 3px 10px;
+  border-radius: var(--lc-radius-pill);
+  font-size: 11.5px;
+  border: 1px solid #383838;
+}
+
+.lc-problem-body p {
+  margin: 0 0 14px 0;
+  color: #eff1f6;
+}
+
+.lc-problem-body code,
+.lc-inline-code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eff1f6;
+  font-family: var(--lc-font-mono);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.lc-example-block {
+  margin: 22px 0;
+}
+
+.lc-example-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.lc-example-box {
+  background: #1e1e1e;
+  border: 1px solid var(--lc-border-subtle);
+  border-radius: var(--lc-radius-md);
+  padding: 14px 18px;
+  font-family: var(--lc-font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #eff1f6;
+}
+
+.lc-example-box strong {
+  color: #ffffff;
+  font-weight: 600;
+  font-family: var(--lc-font-sans);
+}
+
+.lc-example-box pre {
+  margin: 4px 0 10px 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #d1d5db;
+}
+
+.lc-constraints-block {
+  background: rgba(255, 161, 22, 0.05);
+  border-left: 3px solid var(--lc-accent);
+  border-radius: 0 var(--lc-radius-md) var(--lc-radius-md) 0;
+  padding: 14px 18px;
+  margin: 24px 0;
+}
+
+.lc-constraints-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lc-accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lc-left-bottom-bar {
+  height: 38px;
+  min-height: 38px;
+  background: #242424;
+  border-top: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 12px;
+  color: var(--lc-text-secondary);
+  user-select: none;
+}
+
+.lc-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lc-reaction-btn {
+  background: transparent;
+  border: none;
+  color: var(--lc-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: var(--lc-radius-sm);
+  transition: all 0.15s ease;
+}
+
+.lc-reaction-btn:hover {
+  background: var(--lc-bg-hover);
+  color: #eff1f6;
+}
+
+.lc-online-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--lc-text-secondary);
+}
+
+.lc-online-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #2cbb5d;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px #2cbb5d;
+}
+
+/* Right Panel: Code Editor + Testcase Cards */
+.lc-right-panel {
+  flex: 1 1 50%;
+  min-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.lc-editor-card {
+  flex: 3;
+  min-height: 280px;
+  background: #282828;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-editor-header {
+  height: 38px;
+  min-height: 38px;
+  background: #242424;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.lc-editor-lang-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lc-editor-badge {
+  color: #2cbb5d;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.lc-lang-select {
+  background: #1e1e1e;
+  color: #eff1f6;
+  border: 1px solid var(--lc-border-subtle);
+  border-radius: var(--lc-radius-sm);
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.lc-lang-select:focus {
+  border-color: var(--lc-accent);
+}
+
+.lc-editor-body {
+  flex: 1;
+  display: flex;
+  background: #1e1e1e;
+  overflow: hidden;
+  position: relative;
+}
+
+.lc-editor-gutter {
+  width: 40px;
+  background: #1e1e1e;
+  color: #555555;
+  font-family: var(--lc-font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  padding: 12px 6px 12px 0;
+  text-align: right;
+  border-right: 1px solid #2d2d2d;
+  user-select: none;
+  overflow: hidden;
+}
+
+.lc-editor-textarea {
+  flex: 1;
+  background: transparent;
+  color: #eff1f6;
+  font-family: var(--lc-font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  padding: 12px;
+  border: none;
+  outline: none;
+  resize: none;
+  white-space: pre;
+  tab-size: 4;
+  overflow: auto;
+}
+
+.lc-editor-footer {
+  height: 28px;
+  min-height: 28px;
+  background: #242424;
+  border-top: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 11px;
+  color: var(--lc-text-muted);
+}
+
+.lc-testcase-card {
+  flex: 2;
+  min-height: 200px;
+  background: #282828;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-testcase-header {
+  height: 38px;
+  min-height: 38px;
+  background: #242424;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.lc-testcase-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.lc-testcase-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  background: #1e1e1e;
+}
+
+.lc-case-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lc-case-pill {
+  background: #2d2d2d;
+  color: var(--lc-text-secondary);
+  border: 1px solid #383838;
+  border-radius: var(--lc-radius-sm);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lc-case-pill.active {
+  background: #373737;
+  color: #eff1f6;
+  border-color: #555555;
+}
+
+.lc-testcase-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--lc-text-muted);
+  margin-bottom: 4px;
+}
+
+.lc-testcase-pre {
+  background: #262626;
+  border: 1px solid #383838;
+  border-radius: var(--lc-radius-sm);
+  padding: 8px 12px;
+  color: #eff1f6;
+  font-family: var(--lc-font-mono);
+  font-size: 12.5px;
+  margin: 0 0 10px 0;
+  white-space: pre-wrap;
+}
+
+.lc-testcase-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* Toast Notification */
+.lc-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #282828;
+  color: #eff1f6;
+  border: 1px solid var(--lc-accent);
+  border-radius: var(--lc-radius-md);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--lc-shadow-md);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

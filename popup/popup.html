@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codeforces LeetCode Theme</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M16 4H8C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4Z" fill="#262626" stroke="#FFA116" stroke-width="2"/>
+            <path d="M8 12L11 9M11 15L8 12" stroke="#FFA116" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 9L17 12M14 15L17 12" stroke="#EFF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">CF LeetCode Theme</h1>
+          <span class="version">v1.0.0 &middot; Active</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings List -->
+    <main class="settings-list">
+      <!-- Dark/Light Theme -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="theme-select">Theme Mode</label>
+          <span class="setting-desc">Switch between LeetCode Dark and Clean Light</span>
+        </div>
+        <select id="theme-select" class="lc-select">
+          <option value="dark">LeetCode Dark</option>
+          <option value="light">LeetCode Light</option>
+        </select>
+      </div>
+
+      <!-- Zen / Distraction-Free Mode -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="zen-toggle">Distraction-Free / Zen Mode</label>
+          <span class="setting-desc">Expand problem to full width & hide sideboxes</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="zen-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Enhanced Testcases -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="testcases-toggle">LeetCode Example Cards</label>
+          <span class="setting-desc">Example 1/2 cards with instant copy buttons</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="testcases-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Difficulty Badges -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="badges-toggle">LeetCode Difficulty Badges</label>
+          <span class="setting-desc">Color-coded Easy, Med, Hard rating pills</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="badges-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Modern Typography -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="font-toggle">Modern Clean Font</label>
+          <span class="setting-desc">Use modern system sans-serif typography</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="font-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="quick-links">
+        <a href="https://codeforces.com/problemset" target="_blank" class="link-btn">CF Problemset</a>
+        <a href="https://leetcode.com/problemset/" target="_blank" class="link-btn">LeetCode</a>
+      </div>
+      <div id="save-status" class="save-status">Settings saved automatically</div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

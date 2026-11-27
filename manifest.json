@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Codeforces LeetCode Theme",
+  "version": "1.0.0",
+  "description": "Transforms Codeforces into a sleek, modern LeetCode-inspired interface with dark mode, clean typography, and redesigned problem pages.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Codeforces LeetCode Theme Settings"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://codeforces.com/*",
+    "*://*.codeforces.com/*",
+    "*://codeforces.net/*",
+    "*://*.codeforces.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://codeforces.com/*",
+        "*://*.codeforces.com/*",
+        "*://codeforces.net/*",
+        "*://*.codeforces.net/*"
+      ],
+      "css": [
+        "styles/leetcode-theme.css"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
