@@ -52,31 +52,35 @@ Modernized dark theme with high-contrast typography, styled widgets, and rating 
 
 ---
 
-## 📥 Installation (Load Unpacked in Chrome)
+## 📥 How to Download & Install
 
-### Option A: Direct Download (Quickest)
-1. Click the button below to download the extension:
-   <p>
-     <a href="https://github.com/abhi-og/codeforces-leetcode-theme/archive/refs/heads/main.zip">
-       <img src="https://img.shields.io/badge/⬇️%20Download%20codeforces--leetcode--theme.zip-FFA116?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download .zip">
-     </a>
-   </p>
-2. Unzip the downloaded file on your computer.
+### Step 1: Download the Extension
+Click the button below to download the extension:
 
-### Option B: Clone via Git
-```bash
-git clone https://github.com/abhi-og/codeforces-leetcode-theme.git
-```
+<p>
+  <a href="https://github.com/abhi-og/codeforces-leetcode-theme/archive/refs/heads/main.zip">
+    <img src="https://img.shields.io/badge/⬇️%20Download%20codeforces--leetcode--theme.zip-FFA116?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download .zip">
+  </a>
+</p>
 
-### Loading the Extension in Your Browser:
-1. Open **Google Chrome**, **Brave**, **Microsoft Edge**, or **Arc**.
-2. Navigate to the extensions page:
-   - Chrome / Brave: `chrome://extensions/`
-   - Edge: `edge://extensions/`
-3. Turn **ON** the **"Developer mode"** toggle (top-right corner).
-4. Click the **"Load unpacked"** button (top-left).
-5. Select the unzipped `codeforces-leetcode-theme` folder.
-6. Done! Open [codeforces.com](https://codeforces.com) and start solving. 🎉
+*Extract (unzip) the downloaded `.zip` file on your computer.*
+
+---
+
+### Step 2: Load Extension in Chrome
+
+1. **Open Chrome** (or Brave, Edge, Arc).
+2. Navigate to **Extensions**:
+   - Type `chrome://extensions/` in the address bar and press **Enter**
+   - *(or click the 3 dots (top right) ➔ **Extensions** ➔ **Manage Extensions**)*
+3. Turn **ON** **Developer mode**:
+   - Toggle switch located at the **top-right corner** of the page.
+4. Click **Load unpacked**:
+   - Button located at the **top-left corner**.
+5. **Select the extracted folder** (`codeforces-leetcode-theme-main` or `Codeforces theme extension`).
+6. **Done!** 🎉 Pin the extension to your toolbar, refresh [codeforces.com](https://codeforces.com), and start practicing!
+
+*(Alternative for developers: `git clone https://github.com/abhi-og/codeforces-leetcode-theme.git`)*
 
 ---
 
