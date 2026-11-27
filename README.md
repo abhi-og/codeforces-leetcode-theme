@@ -2,10 +2,18 @@
 
 > Transforms **Codeforces** into a modern, sleek **LeetCode-inspired interface** featuring a full **split-screen IDE workspace**, live timer, custom testcase runner, distraction-free problem solving, and an authentic LeetCode Dark palette.
 
-![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-orange?logo=googlechrome&logoColor=white)
-![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
-![Theme](https://img.shields.io/badge/Theme-LeetCode%20Dark-282828?logo=leetcode)
-![License](https://img.shields.io/badge/License-MIT-green)
+<p align="center">
+  <a href="https://github.com/abhi-og/codeforces-leetcode-theme/archive/refs/heads/main.zip">
+    <img src="https://img.shields.io/badge/⬇️%20Download%20Extension-ZIP%20Archive-FFA116?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Extension (.zip)" height="44">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Chrome-Extension-orange?logo=googlechrome&logoColor=white" alt="Chrome Extension">
+  <img src="https://img.shields.io/badge/Manifest-V3-blue" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/Theme-LeetCode%20Dark-282828?logo=leetcode" alt="LeetCode Dark">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
+</p>
 
 ---
 
@@ -46,21 +54,29 @@ Modernized dark theme with high-contrast typography, styled widgets, and rating 
 
 ## 📥 Installation (Load Unpacked in Chrome)
 
-1. **Clone or Download this repository**:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/codeforces-leetcode-theme.git
-   ```
-2. Open your Chromium browser (**Google Chrome**, **Brave**, **Microsoft Edge**, or **Arc**).
-3. Navigate to the Extensions manager:
-   - In Chrome / Brave: `chrome://extensions/`
-   - In Edge: `edge://extensions/`
-4. Turn **ON** the **"Developer mode"** toggle (top-right corner).
-5. Click the **"Load unpacked"** button (top-left).
-6. Select this repository's folder:
-   ```
-   codeforces-leetcode-theme
-   ```
-7. Pin the extension to your toolbar, open [codeforces.com](https://codeforces.com), and enjoy! 🎉
+### Option A: Direct Download (Quickest)
+1. Click the button below to download the extension:
+   <p>
+     <a href="https://github.com/abhi-og/codeforces-leetcode-theme/archive/refs/heads/main.zip">
+       <img src="https://img.shields.io/badge/⬇️%20Download%20codeforces--leetcode--theme.zip-FFA116?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download .zip">
+     </a>
+   </p>
+2. Unzip the downloaded file on your computer.
+
+### Option B: Clone via Git
+```bash
+git clone https://github.com/abhi-og/codeforces-leetcode-theme.git
+```
+
+### Loading the Extension in Your Browser:
+1. Open **Google Chrome**, **Brave**, **Microsoft Edge**, or **Arc**.
+2. Navigate to the extensions page:
+   - Chrome / Brave: `chrome://extensions/`
+   - Edge: `edge://extensions/`
+3. Turn **ON** the **"Developer mode"** toggle (top-right corner).
+4. Click the **"Load unpacked"** button (top-left).
+5. Select the unzipped `codeforces-leetcode-theme` folder.
+6. Done! Open [codeforces.com](https://codeforces.com) and start solving. 🎉
 
 ---
 
@@ -86,7 +102,6 @@ codeforces-leetcode-theme/
 │   ├── popup.css            # Popup styling
 │   └── popup.js             # Extension preferences management
 ├── .gitignore               # System & editor ignore rules
-├── LICENSE                  # MIT License
 └── README.md                # Project documentation
 ```
 
@@ -105,19 +120,6 @@ Code typed in the editor is automatically saved to local storage so you never lo
 
 ---
 
-## 🤝 Contributing
-
-Contributions, feature suggestions, and bug reports are welcome!
-Feel free to open an issue or submit a pull request.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
 ## 📄 License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+Distributed under the MIT License.
