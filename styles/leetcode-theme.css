@@ -1156,11 +1156,22 @@ button:hover,
   background: var(--lc-accent-hover) !important;
 }
 
-/* MathJax Formulas */
-.MathJax, .MathJax_Display, .MathJax span, .MathJax svg {
+/* MathJax Formulas (v2 CHTML, v2 SVG, v3, and Codeforces tex-span) */
+.MathJax, .MathJax *,
+.MathJax_Display, .MathJax_Display *,
+.MathJax_CHTML, .MathJax_CHTML *,
+.mjx-chtml, .mjx-chtml *,
+.MathJax_SVG, .MathJax_SVG *,
+mjx-container, mjx-container *,
+.tex-formula, .tex-span, .tex-span * {
   color: var(--lc-text-primary) !important;
-  fill: var(--lc-text-primary) !important;
   background-color: transparent !important;
+}
+
+.MathJax svg, .MathJax svg *,
+.MathJax_SVG svg, .MathJax_SVG svg *,
+mjx-container svg, mjx-container svg * {
+  fill: var(--lc-text-primary) !important;
 }
 
 /* Footer */
@@ -1865,4 +1876,414 @@ button.lc-icon-btn:hover {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Example Copy Button */
+.lc-example-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lc-copy-example-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--lc-text-secondary) !important;
+  border: 1px solid var(--lc-border) !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+.lc-copy-example-btn:hover {
+  color: var(--lc-accent) !important;
+  border-color: var(--lc-accent) !important;
+}
+
+/* ==========================================================================
+   Popup Settings Overrides (Live Sync)
+   ========================================================================== */
+
+/* 1. Distraction-Free / Zen Mode */
+.lc-zen-mode #sidebar {
+  display: none !important;
+}
+
+.lc-zen-mode .content-with-sidebar {
+  margin-right: 0 !important;
+  max-width: 100% !important;
+}
+
+.lc-zen-mode .lc-left-bottom-bar {
+  display: none !important;
+}
+
+/* 2. Disable LeetCode Example Cards */
+.lc-no-example-cards .lc-example-box {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--lc-border) !important;
+  border-radius: 0 !important;
+  padding: 4px 0 4px 12px !important;
+  box-shadow: none !important;
+}
+
+.lc-no-example-cards .lc-copy-example-btn {
+  display: none !important;
+}
+
+/* 3. Disable Difficulty Badges */
+.lc-no-badges .lc-badge-pill.easy,
+.lc-no-badges .lc-badge-pill.medium,
+.lc-no-badges .lc-badge-pill.hard {
+  display: none !important;
+}
+
+/* 4. Classic Font (Modern Clean Font OFF) */
+.lc-classic-font,
+.lc-classic-font body,
+.lc-classic-font .lc-panel-content,
+.lc-classic-font .lc-problem-body,
+.lc-classic-font .ttypography,
+.lc-classic-font .datatable {
+  --lc-font-sans: Verdana, Arial, sans-serif;
+  font-family: Verdana, Arial, sans-serif !important;
+}
+
+/* 5. Classic Glassy Light Theme */
+html.lc-theme-light,
+body.lc-theme-light {
+  --lc-bg-body: #eef2f7;
+  --lc-bg-card: rgba(255, 255, 255, 0.78);
+  --lc-bg-card-alt: rgba(248, 250, 252, 0.85);
+  --lc-bg-elevated: rgba(241, 245, 249, 0.9);
+  --lc-bg-input: rgba(255, 255, 255, 0.85);
+  --lc-bg-hover: rgba(15, 23, 42, 0.05);
+  --lc-bg-active: rgba(15, 23, 42, 0.09);
+  --lc-text-primary: #1e293b;
+  --lc-text-secondary: #475569;
+  --lc-text-muted: #64748b;
+  --lc-link: #2563eb;
+  --lc-border: rgba(15, 23, 42, 0.1);
+  --lc-border-subtle: rgba(15, 23, 42, 0.07);
+  background: linear-gradient(135deg, #e8eef6 0%, #f8fafc 55%, #e5ecf4 100%) fixed !important;
+  color: #1e293b !important;
+}
+
+body.lc-theme-light #body,
+body.lc-theme-light #header {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body.lc-theme-light #header a img,
+body.lc-theme-light #header img[src*="codeforces"] {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+body.lc-theme-light .personal-sidebar,
+body.lc-theme-light .lang-chooser a {
+  color: #334155 !important;
+}
+
+body.lc-theme-light .menu-box,
+body.lc-theme-light .roundbox,
+body.lc-theme-light .sidebox,
+body.lc-theme-light .datatable {
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.lc-theme-light .datatable table,
+body.lc-theme-light .roundbox table,
+body.lc-theme-light .roundbox table td,
+body.lc-theme-light .roundbox .content,
+body.lc-theme-light .roundbox > div:not(.caption):not(.titled):not(.bottom-links) {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.lc-theme-light .roundbox .caption,
+body.lc-theme-light .roundbox .titled,
+body.lc-theme-light .datatable .caption.titled,
+body.lc-theme-light .datatable th {
+  background: rgba(241, 245, 249, 0.75) !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.lc-theme-light table.problems td,
+body.lc-theme-light table.status-frame-datatable td,
+body.lc-theme-light table.standings td,
+body.lc-theme-light .datatable td,
+body.lc-theme-light table td {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.lc-theme-light .datatable tr.dark td,
+body.lc-theme-light table.problems tr.dark td {
+  background: rgba(241, 245, 249, 0.55) !important;
+  background-color: rgba(241, 245, 249, 0.55) !important;
+}
+
+body.lc-theme-light table td a,
+body.lc-theme-light .datatable td a,
+body.lc-theme-light .contestList td a,
+body.lc-theme-light table.problems td a,
+body.lc-theme-light table.status-frame-datatable td a,
+body.lc-theme-light table.standings td a {
+  color: #1d4ed8 !important;
+}
+
+body.lc-theme-light table td a.notice,
+body.lc-theme-light .datatable td .notice,
+body.lc-theme-light .notice,
+body.lc-theme-light .meta,
+body.lc-theme-light .info {
+  color: #475569 !important;
+}
+
+body.lc-theme-light table td a:hover,
+body.lc-theme-light .datatable td a:hover,
+body.lc-theme-light .contestList td a:hover,
+body.lc-theme-light table.problems td a:hover {
+  color: #d97706 !important;
+}
+
+body.lc-theme-light .search input[type="text"],
+body.lc-theme-light .search input,
+body.lc-theme-light input.search,
+body.lc-theme-light #search-box,
+body.lc-theme-light input[name="query"],
+body.lc-theme-light .menu-box .search input {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+body.lc-theme-light .search input[type="text"]:focus,
+body.lc-theme-light .search input:focus,
+body.lc-theme-light input.search:focus,
+body.lc-theme-light #search-box:focus,
+body.lc-theme-light input[name="query"]:focus,
+body.lc-theme-light .menu-box .search input:focus {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.lc-theme-light .main-menu-list > li > a,
+body.lc-theme-light .second-level-menu-list li a {
+  color: #334155 !important;
+}
+
+body.lc-theme-light .second-level-menu-list li a {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.lc-theme-light .ttypography p,
+body.lc-theme-light .ttypography div,
+body.lc-theme-light .ttypography span,
+body.lc-theme-light .ttypography li,
+body.lc-theme-light .topic .title a,
+body.lc-theme-light .lc-problem-title,
+body.lc-theme-light .lc-problem-body,
+body.lc-theme-light .lc-problem-body p,
+body.lc-theme-light .lc-problem-body li,
+body.lc-theme-light .lc-problem-body div,
+body.lc-theme-light .lc-constraints-title,
+body.lc-theme-light .lc-constraints-block,
+body.lc-theme-light .lc-constraints-block div {
+  color: #1e293b !important;
+}
+
+/* Classic Glassy Light Mode for Split-Screen Workspace */
+body.lc-theme-light #lc-app-root,
+body.lc-theme-light .lc-workspace-grid {
+  background: linear-gradient(135deg, #e8eef6 0%, #f8fafc 55%, #e5ecf4 100%) !important;
+  color: #1e293b !important;
+}
+
+body.lc-theme-light .lc-topbar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.lc-theme-light .lc-brand-logo span {
+  color: #1e293b !important;
+}
+
+body.lc-theme-light .lc-left-panel,
+body.lc-theme-light .lc-editor-card,
+body.lc-theme-light .lc-testcase-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  outline: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07) !important;
+}
+
+body.lc-theme-light .lc-panel-tabs,
+body.lc-theme-light .lc-editor-header,
+body.lc-theme-light .lc-editor-footer,
+body.lc-theme-light .lc-testcase-header,
+body.lc-theme-light .lc-left-bottom-bar {
+  background: rgba(248, 250, 252, 0.75) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #475569 !important;
+}
+
+body.lc-theme-light .lc-panel-content,
+body.lc-theme-light .lc-testcase-body {
+  background: transparent !important;
+  color: #1e293b !important;
+}
+
+body.lc-theme-light .lc-editor-body {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+body.lc-theme-light .lc-editor-gutter {
+  background: rgba(241, 245, 249, 0.7) !important;
+  color: #94a3b8 !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+body.lc-theme-light .lc-editor-textarea {
+  background: transparent !important;
+  color: #0f172a !important;
+  caret-color: #f59e0b !important;
+}
+
+body.lc-theme-light .lc-lang-select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+body.lc-theme-light .lc-example-header {
+  color: #1e293b !important;
+}
+
+body.lc-theme-light .lc-example-box,
+body.lc-theme-light .lc-testcase-pre,
+body.lc-theme-light .lc-constraints-block,
+body.lc-theme-light .lc-topics-drawer,
+body.lc-theme-light .lc-hint-drawer {
+  background: rgba(241, 245, 249, 0.72) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+body.lc-theme-light .lc-example-box strong,
+body.lc-theme-light .lc-example-box pre {
+  color: #0f172a !important;
+}
+
+body.lc-theme-light .lc-problem-body code,
+body.lc-theme-light .lc-inline-code,
+body.lc-theme-light .lc-topic-tag {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+body.lc-theme-light .lc-problem-list-btn,
+body.lc-theme-light .lc-timer,
+body.lc-theme-light .lc-view-toggle-btn,
+body.lc-theme-light .lc-case-pill,
+body.lc-theme-light .lc-reaction-btn,
+body.lc-theme-light .lc-copy-example-btn,
+body.lc-theme-light #lc-reset-code,
+body.lc-theme-light .lc-icon-btn,
+body.lc-theme-light .lc-btn-run {
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.lc-theme-light .lc-btn-run:hover,
+body.lc-theme-light .lc-view-toggle-btn:hover,
+body.lc-theme-light .lc-problem-list-btn:hover,
+body.lc-theme-light #lc-reset-code:hover,
+body.lc-theme-light .lc-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+
+body.lc-theme-light .lc-btn-submit {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25) !important;
+}
+
+body.lc-theme-light .lc-btn-submit:hover {
+  background: #15803d !important;
+}
+
+body.lc-theme-light .lc-tab-btn {
+  background: transparent !important;
+  color: #64748b !important;
+  border: none !important;
+}
+
+body.lc-theme-light .lc-tab-btn.active {
+  background: rgba(255, 161, 22, 0.14) !important;
+  color: #c26a00 !important;
+}
+
+body.lc-theme-light .lc-badge-pill {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+body.lc-theme-light .lc-badge-pill.easy {
+  background: rgba(0, 184, 163, 0.14) !important;
+  color: #0f766e !important;
+  border-color: rgba(0, 184, 163, 0.3) !important;
+}
+
+body.lc-theme-light .lc-badge-pill.medium {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #b45309 !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+body.lc-theme-light .lc-badge-pill.hard {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #be123c !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+body.lc-theme-light .lc-case-pill.active {
+  background: rgba(255, 161, 22, 0.16) !important;
+  color: #c26a00 !important;
+  border-color: rgba(255, 161, 22, 0.4) !important;
+}
+
+body.lc-theme-light .lc-toast {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  color: #1e293b !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
 }

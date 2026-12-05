@@ -247,6 +247,7 @@
         <div class="lc-example-block">
           <div class="lc-example-header">
             <span>Example ${idx + 1}:</span>
+            <button class="lc-copy-example-btn" data-copy-idx="${idx}" title="Copy Input">Copy Input</button>
           </div>
           <div class="lc-example-box">
             <div><strong>Input:</strong></div>
@@ -462,6 +463,21 @@
         showToast('Added to your favorite problems!');
       });
     }
+
+    // 3b. Example Copy Buttons
+    document.querySelectorAll('.lc-copy-example-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const idx = parseInt(btn.dataset.copyIdx, 10);
+        const testCase = data.sampleTests[idx];
+        if (!testCase) return;
+        try {
+          await navigator.clipboard.writeText(testCase.input);
+          showToast(`Example ${idx + 1} input copied!`);
+        } catch (e) {
+          showToast('Failed to copy input', false);
+        }
+      });
+    });
 
     // 4. Testcase Switcher
     const casePills = document.querySelectorAll('.lc-case-pill');
@@ -684,8 +700,46 @@
     }
   }
 
+  // Apply popup settings to the page
+  const DEFAULT_SETTINGS = {
+    theme: 'dark',
+    zenMode: false,
+    enhanceTestcases: true,
+    difficultyBadges: true,
+    modernFont: true
+  };
+
+  function applyUserSettings(config) {
+    const settings = Object.assign({}, DEFAULT_SETTINGS, config);
+    const targets = [document.documentElement, document.body].filter(Boolean);
+
+    targets.forEach((el) => {
+      el.classList.toggle('lc-theme-light', settings.theme === 'light');
+      el.classList.toggle('lc-zen-mode', Boolean(settings.zenMode));
+      el.classList.toggle('lc-no-example-cards', !settings.enhanceTestcases);
+      el.classList.toggle('lc-no-badges', !settings.difficultyBadges);
+      el.classList.toggle('lc-classic-font', !settings.modernFont);
+    });
+  }
+
+  function initSettingsSync() {
+    if (!(chrome.storage && chrome.storage.sync)) return;
+
+    chrome.storage.sync.get(DEFAULT_SETTINGS, (config) => {
+      applyUserSettings(config);
+    });
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== 'sync') return;
+      chrome.storage.sync.get(DEFAULT_SETTINGS, (config) => {
+        applyUserSettings(config);
+      });
+    });
+  }
+
   // Initialization
   function init() {
+    initSettingsSync();
     fixProblemsetSubmenu();
     setTimeout(fixProblemsetSubmenu, 120);
     setTimeout(fixProblemsetSubmenu, 350);
