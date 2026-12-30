@@ -720,6 +720,17 @@
       el.classList.toggle('lc-no-badges', !settings.difficultyBadges);
       el.classList.toggle('lc-classic-font', !settings.modernFont);
     });
+
+    if (settings.theme === 'light') {
+      document.documentElement.style.removeProperty('background');
+      document.documentElement.style.removeProperty('background-image');
+      if (document.body) {
+        document.body.style.removeProperty('background');
+        document.body.style.removeProperty('background-image');
+      }
+    } else {
+      removeSeasonalWhiteBackground();
+    }
   }
 
   function initSettingsSync() {
@@ -737,9 +748,34 @@
     });
   }
 
+  // Remove Codeforces seasonal New Year / Winter white side background images
+  function removeSeasonalWhiteBackground() {
+    const isLight = document.body && document.body.classList.contains('lc-theme-light');
+    if (isLight) return;
+
+    document.documentElement.style.setProperty('background', 'var(--lc-bg-body)', 'important');
+    document.documentElement.style.setProperty('background-image', 'none', 'important');
+    if (document.body) {
+      document.body.style.setProperty('background', 'var(--lc-bg-body)', 'important');
+      document.body.style.setProperty('background-image', 'none', 'important');
+    }
+
+    document.querySelectorAll('body > div, #body').forEach((el) => {
+      if (el.id === 'lc-app-root' || el.classList.contains('lc-toast')) return;
+      const bg = window.getComputedStyle(el).backgroundImage;
+      if (bg && bg !== 'none') {
+        el.style.setProperty('background-image', 'none', 'important');
+        el.style.setProperty('background-color', el.id === 'body' ? 'var(--lc-bg-body)' : 'transparent', 'important');
+      }
+    });
+  }
+
   // Initialization
   function init() {
     initSettingsSync();
+    removeSeasonalWhiteBackground();
+    setTimeout(removeSeasonalWhiteBackground, 150);
+    setTimeout(removeSeasonalWhiteBackground, 500);
     fixProblemsetSubmenu();
     setTimeout(fixProblemsetSubmenu, 120);
     setTimeout(fixProblemsetSubmenu, 350);
